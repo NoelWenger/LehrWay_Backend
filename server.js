@@ -21,6 +21,8 @@ import logsRoutes from './routes/logs.js'
 const app = express()
 const PORT = Number(process.env.PORT || 3000)
 
+
+
 const origins = (
     process.env.FRONTEND_ORIGINS ||
     'http://localhost:5173'

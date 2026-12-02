@@ -105,6 +105,7 @@ CREATE TABLE user (
                       username VARCHAR(50) UNIQUE,
                       email VARCHAR(100) UNIQUE,
                       passwort_hash VARCHAR(255),
+                      rolle ENUM('unbestaetigt', 'user', 'admin') NOT NULL DEFAULT 'unbestaetigt',
                       zuletzt_aktiv TIMESTAMP
 );
 

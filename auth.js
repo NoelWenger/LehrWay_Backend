@@ -90,7 +90,11 @@ export async function requireSession(req, res, next) {
 
     try {
         const rows = await pool.query(
-            `SELECT u.id, u.username, u.email
+            `SELECT
+                u.id,
+                u.username,
+                u.email,
+                u.rolle
              FROM app_session s
              INNER JOIN user u ON u.id = s.user_id
              WHERE s.token_hash = ?
@@ -115,6 +119,7 @@ export async function requireSession(req, res, next) {
             id: Number(rows[0].id),
             username: rows[0].username,
             email: rows[0].email,
+            rolle: rows[0].rolle,
         }
 
         next()
